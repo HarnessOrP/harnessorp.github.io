@@ -1,0 +1,21 @@
+/* The loader's screens and its banner over the app. Every rule is under .cg so it never reaches the app it mounts. */
+
+.cg { box-sizing:border-box; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left)); font:15px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color:#1f1e1d; background:#faf9f5; text-align:center; }
+.cg-icono { width:72px; height:72px; border-radius:16px; }
+.cg-texto { margin:0; max-width:32ch; }
+.cg-texto:empty { display:none; }
+.cg-acciones, .cg-pegar { display:flex; flex-direction:column; gap:12px; width:min(100%, 360px); }
+.cg-boton { min-height:44px; padding:0 16px; border:1px solid #d8d5c9; border-radius:12px; background:#ffffff; color:inherit; font:inherit; }
+.cg-principal { background:#c6613f; border-color:#c6613f; color:#ffffff; }
+.cg-campo { min-height:44px; padding:0 12px; border:1px solid #d8d5c9; border-radius:12px; font-size:16px; }
+.cg-pegar[hidden] { display:none; }
+.cg-video { width:min(100%, 360px); aspect-ratio:1; object-fit:cover; border-radius:16px; background:#000; }
+.cg-aviso { position:fixed; left:0; right:0; top:0; z-index:1000; padding:calc(env(safe-area-inset-top) + 6px) 16px 6px; font:13px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; text-align:center; color:#ffffff; background:#5f5d57; }
+.cg-aviso[hidden] { display:none; }
+
+@media (prefers-color-scheme: dark) {
+  .cg { color:#f0eee6; background:#1f1e1d; }
+  .cg-boton { background:#2b2a27; border-color:#45433e; }
+  .cg-principal { background:#c6613f; border-color:#c6613f; }
+  .cg-campo { background:#2b2a27; border-color:#45433e; color:inherit; }
+}

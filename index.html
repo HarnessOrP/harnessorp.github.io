@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self' wss://harness-relay.caso-q3-menu.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Harness</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-256.png">
+<link rel="stylesheet" href="cargador.css">
+<script type="module" src="cargador.js"></script>
+</head>
+<body>
+<main class="cg" id="cargador">
+  <img class="cg-icono" src="icon-256.png" alt="">
+  <p class="cg-texto" id="cgTexto" role="status"></p>
+  <video class="cg-video" id="cgVideo" playsinline muted hidden></video>
+  <div class="cg-acciones" id="cgAcciones"></div>
+  <form class="cg-pegar" id="cgPegar" hidden>
+    <input class="cg-campo" id="cgEnlace" type="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="cg-boton" id="cgPegarBoton" type="submit"></button>
+  </form>
+</main>
+<div class="cg-aviso" id="cgAviso" role="status" hidden></div>
+</body>
+</html>
