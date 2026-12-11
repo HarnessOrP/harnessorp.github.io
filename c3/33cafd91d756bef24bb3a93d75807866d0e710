@@ -1,0 +1,49 @@
+almacen.js
+  s_8f268fe6e35b18::t_73315958ba5bc6 1-84
+arranque-relay.js
+  s_8f268fe6e35b18::t_42474d06e78e92 1-49
+cargador.css
+  s_8f268fe6e35b18::t_64de08ff8f27e9 1-21
+cargador.js
+  s_8f268fe6e35b18::t_ff142651938f73 1-511
+construir.js
+  s_8f268fe6e35b18::t_b913e0c6ee1e11 1-42
+index.html
+  s_d37ccd7872050d::t_f9b3951b1026c8 1-29
+noise.js
+  s_d37ccd7872050d::t_635e2cc16019b1 1-325
+textos.js
+  s_8f268fe6e35b18::t_93c25841465123 1-25
+tunel-mensajes.js
+  s_d37ccd7872050d::t_64c7dfdf932828 1-143
+tunel.js
+  s_8f268fe6e35b18::t_03f559c5e0348f 1-771
+vendor/jsQR.LICENSE
+  s_8f268fe6e35b18::t_678d967040c18a 1-202
+vendor/jsQR.js
+  s_8f268fe6e35b18::t_6e93692a0005a3 1-10102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c333cafd91d756bef24bb3a93d75807866d0e710",
+  "prompts": {},
+  "sessions": {
+    "s_8f268fe6e35b18": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "990724c0-2dd5-487d-abb9-fdc3c259dd85",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Fernandez <ivanfl@ext.zara.com>"
+    },
+    "s_d37ccd7872050d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "20a1363c-d9a7-4aca-a4ec-bc1a8612ee26",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Fernandez <ivanfl@ext.zara.com>"
+    }
+  }
+}
