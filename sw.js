@@ -20,6 +20,16 @@ async function preguntarA(sw, clientId, mensaje) {
   });
 }
 
+// The home-screen icon's number: how many chats wait, as the Mac counts them (Badging API, iOS 16.4+ home-screen apps).
+// A browser without it, or one that refuses, still shows the notice.
+async function insignia(sw, esperan) {
+  if (!Number.isInteger(esperan) || esperan < 0) return;
+  try {
+    if (esperan === 0) await sw.navigator?.clearAppBadge?.();
+    else await sw.navigator?.setAppBadge?.(esperan);
+  } catch {}
+}
+
 const cuerpoDe = ({ tipo, texto }) => (tipo === "aviso" ? (typeof texto === "string" ? texto : "") : Object.hasOwn(TEXTOS.avisos, tipo) ? TEXTOS.avisos[tipo] : "");
 
 export function montarSw(sw, { subtle = sw.crypto?.subtle, ResponseC = globalThis.Response } = {}) {
@@ -50,12 +60,14 @@ export function montarSw(sw, { subtle = sw.crypto?.subtle, ResponseC = globalThi
     );
   });
 
-  // An agent's aviso may come from no chat: it shows, and its click opens the app's start.
+  // An agent's aviso may come from no chat: it shows, and its click opens the app's start. The kind in its data lets the
+  // app close a wait's notice once the chat no longer waits, and leave an aviso alone.
   sw.addEventListener("push", (event) => {
     const aviso = event.data?.json() ?? {};
     if (typeof aviso.title !== "string" || (aviso.chatId !== undefined && typeof aviso.chatId !== "string")) return;
     const chatId = aviso.chatId ?? "";
-    event.waitUntil(sw.registration.showNotification(aviso.title, { body: cuerpoDe(aviso), tag: chatId, data: { chatId } }));
+    const tipo = typeof aviso.tipo === "string" ? aviso.tipo : "";
+    event.waitUntil(Promise.all([sw.registration.showNotification(aviso.title, { body: cuerpoDe(aviso), tag: chatId, data: { chatId, tipo } }), insignia(sw, aviso.esperan)]));
   });
 
   sw.addEventListener("notificationclick", (event) => {

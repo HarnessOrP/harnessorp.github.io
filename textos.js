@@ -7,6 +7,7 @@ export const TEXTOS = Object.freeze({
   cancelar: "Cancelar",
   volver: "Volver",
   sinMac: "El Mac no está conectado",
+  sinRelay: "Desde esta red no se llega al relay del Mac. Prueba con otra red, la wifi o los datos.",
   gastado: "Este código ya se usó o caducó",
   actualiza: "Actualiza Harness en el Mac",
   conectando: "Conectando con el Mac…",

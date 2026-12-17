@@ -399,12 +399,13 @@ export function crearGestor({ relay, sala, claveMac, estatica, psk = null, abrir
     rondaSinM2 = false;
   }
 
-  function perdido(code = CIERRE_CORTE) {
+  // sinAbrir: the socket never opened, so this network does not reach the relay, which says nothing about the Mac.
+  function perdido(code = CIERRE_CORTE, { sinAbrir = false } = {}) {
     cerrarRonda();
     finSesion(code);
     soltarWs();
     if (!encendido) return;
-    cambiar(sinM2 >= SIN_M2_AVISO ? "sin-acceso" : "sin-mac");
+    cambiar(sinAbrir ? "sin-relay" : sinM2 >= SIN_M2_AVISO ? "sin-acceso" : "sin-mac");
     programarReintento();
   }
 
@@ -569,9 +570,10 @@ export function crearGestor({ relay, sala, claveMac, estatica, psk = null, abrir
     try {
       w = abrirWs(url);
     } catch {
-      return perdido();
+      return perdido(CIERRE_CORTE, { sinAbrir: true });
     }
     ws = w;
+    let abierto = false;
     w.binaryType = "arraybuffer";
     // Frames are decrypted asynchronously, and the Mac's last word («quitado», «enlace») comes right before the relay
     // says «sin-mac» or drops the socket: whatever arrives while a frame is still being read waits for it, so the socket's
@@ -594,6 +596,7 @@ export function crearGestor({ relay, sala, claveMac, estatica, psk = null, abrir
         .finally(() => (pendientes -= 1));
     };
     w.addEventListener("open", () => {
+      abierto = true;
       if (g === gen) empezar();
     });
     w.addEventListener("message", (ev) => {
@@ -607,7 +610,7 @@ export function crearGestor({ relay, sala, claveMac, estatica, psk = null, abrir
     });
     w.addEventListener("close", () => {
       enOrden(() => {
-        if (g === gen) perdido();
+        if (g === gen) perdido(CIERRE_CORTE, { sinAbrir: !abierto });
       });
     });
     w.addEventListener("error", () => {});
@@ -680,6 +683,9 @@ export function crearGestor({ relay, sala, claveMac, estatica, psk = null, abrir
         return;
       }
       anularCierreOculta();
+      // A socket kept waiting for the Mac through a while hidden may be one iOS dropped without a close: a new one
+      // answers for the room as it is now.
+      if (encendido && ws !== null && fase === "sin-mac") soltarWs();
       if (encendido && ws === null) {
         intentos = 0;
         conectar();

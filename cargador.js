@@ -373,6 +373,7 @@ export async function iniciar(ventana, documento, deps = {}) {
       if (e === "quitado") return void olvidar();
       if (e === "caducado") return irAPantalla("caducado");
       if (e === "sin-mac") return ui.aviso(TEXTOS.sinMac);
+      if (e === "sin-relay") return ui.aviso(TEXTOS.sinRelay);
       if (e === "sin-acceso") return ui.aviso(TEXTOS.sinAcceso, { texto: TEXTOS.escanear, alPulsar: () => irAPantalla("escanear") });
       if (e === "actualiza") return ui.aviso(TEXTOS.actualiza);
       if (e === "conectado") ui.aviso(null);
@@ -380,9 +381,10 @@ export async function iniciar(ventana, documento, deps = {}) {
     }
     // Behind «No se pudo cargar la app» the session comes and goes; only «Reintentar» leaves that screen, or a state that
     // needs the person.
-    if (fallida && (e === "conectando" || e === "sin-mac" || e === "conectado" || e === "oculta")) return;
+    if (fallida && (e === "conectando" || e === "sin-mac" || e === "sin-relay" || e === "conectado" || e === "oculta")) return;
     if (e === "conectando") ui.mensaje(TEXTOS.conectando);
     else if (e === "sin-mac") ui.mensaje(TEXTOS.sinMac, [escanearBoton]);
+    else if (e === "sin-relay") ui.mensaje(TEXTOS.sinRelay);
     else if (e === "sin-acceso") ui.mensaje(TEXTOS.sinAcceso, [escanearBoton]);
     else if (e === "ilegible") pantallaEscanear(TEXTOS.noEmparejado);
     else if (e === "caducado") pantallaEscanear(TEXTOS.caducado);
